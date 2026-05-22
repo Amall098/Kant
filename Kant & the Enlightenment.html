@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<!-- saved from url=(0128)file:///C:/Users/amaloumm/OneDrive%20-%20University%20of%20Ottawa/A-POL2508%20documents/Kant%20et%20ses%20Trois%20questions.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title _msttexthash="4667403" _msthash="0">Kant &amp; the Enlightenment — Interactive Exploration</title>
+<script src="./Kant &amp; the Enlightenment — Interactive Exploration_files/saved_resource"></script>
+<script src="./Kant &amp; the Enlightenment — Interactive Exploration_files/chart.umd.min.js.download"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #c9a84c;
+    --dark: #1a1a2e;
+    --mid: #16213e;
+    --light: #0f3460;
+    --accent: #e94560;
+    --text: #e8e8f0;
+    --muted: #9090b0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-title { font-size: clamp(1.8rem, 4vw, 3rem); color: var(--gold); letter-spacing: 0.05em; }
+  .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 0.5rem; font-style: italic; }
+  .hook-box {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+    font-size: 1.05rem;
+    color: #f0e6c8;
+    line-height: 1.6;
+  }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    flex-wrap: wrap;
+    background: var(--mid);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .tab-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+    border-color: var(--gold);
+  }
+
+  /* Panels */
+  .panel { display: none; padding: 2rem 1rem; max-width: 1100px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Sliders */
+  .slider-group { margin-bottom: 1.2rem; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .slider-label span:last-child { color: var(--gold); font-weight: 600; }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.1);
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(201,168,76,0.5);
+  }
+
+  /* Chart containers */
+  .chart-wrap {
+    position: relative;
+    min-height: 250px;
+    max-height: 380px;
+    margin-bottom: 1rem;
+  }
+  .chart-wrap canvas { width: 100% !important; }
+
+  /* Mind meter */
+  .meter-bar {
+    height: 28px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 14px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    align-items: center;
+    padding-left: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+  .meter-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Autonomy vs Heteronomy */
+  .spectrum-bar {
+    height: 40px;
+    border-radius: 20px;
+    background: linear-gradient(to right, #e94560, #c9a84c, #4caf50);
+    position: relative;
+    margin: 1rem 0;
+  }
+  .spectrum-needle {
+    position: absolute;
+    top: -8px;
+    width: 4px;
+    height: 56px;
+    background: white;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: left 0.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  }
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* Society simulation grid */
+  .society-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin: 1rem 0;
+  }
+  .citizen {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transition: background 0.4s, transform 0.2s;
+    cursor: default;
+  }
+  .citizen.enlightened { background: var(--gold); box-shadow: 0 0 6px rgba(201,168,76,0.6); }
+  .citizen.awakening { background: #4a90d9; }
+  .citizen.dormant { background: rgba(255,255,255,0.15); }
+  .citizen.censored { background: var(--accent); }
+
+  /* Progress timeline */
+  .timeline-step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .step-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: all 0.4s;
+  }
+  .step-dot.reached { background: var(--gold); color: var(--dark); }
+  .step-content { flex: 1; }
+  .step-title { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+  .step-desc { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.5; }
+
+  /* Verdict box */
+  .verdict {
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+    border-left: 4px solid var(--gold);
+    background: rgba(201,168,76,0.08);
+    color: #f0e6c8;
+    transition: all 0.4s;
+  }
+
+  /* Responsive grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media(min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  /* Scenario buttons */
+  .scenario-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+    margin: 0.3rem;
+  }
+  .scenario-btn:hover, .scenario-btn.active {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Tooltip */
+  .tooltip-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  /* Big number */
+  .big-num {
+    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .divider { border: none; border-top: 1px solid rgba(201,168,76,0.15); margin: 1.5rem 0; }
+
+  /* Kant quote */
+  .kant-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    margin: 1.5rem 0;
+    font-style: italic;
+    line-height: 1.7;
+  }
+</style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style></head>
+<body>
+
+<div class="hero">
+  <div style="font-size:0.8rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.5rem;" _msttexthash="530790" _msthash="1">Exploration Interactive</div>
+  <h1 class="hero-title" _msttexthash="566033" _msthash="2">Kant and the Enlightenment</h1>
+  <p class="hero-sub" _msttexthash="3546114" _msthash="3">What is lighting? — <em _istranslated="1">Was ist Aufklärung?</em> (1784)</p>
+  <div class="hook-box">
+     <font _mstmutation="1" _msttexthash="16894475" _msthash="4"><strong _mstmutation="1" _istranslated="1">Initial question:</strong> For Kant: Human being = free = autonomy. But if someone thought for you (government, doctor, priest, imam, Tiktok/X, etc.) =&gt; would you still be free? Kant says NO. Why? </font></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab(&#39;intro&#39;)" _msttexthash="118079" _msthash="5"> Overview</button>
+  <button class="tab-btn" onclick="switchTab(&#39;verite&#39;)" _msttexthash="194415" _msthash="6"> Truth &amp; Reason</button>
+  <button class="tab-btn" onclick="switchTab(&#39;morale&#39;)" _msttexthash="345553" _msthash="7"> Morality &amp; Autonomy</button>
+  <button class="tab-btn" onclick="switchTab(&#39;progres&#39;)" _msttexthash="313677" _msthash="8"> Progress &amp; History</button>
+  <button class="tab-btn" onclick="switchTab(&#39;synthese&#39;)" _msttexthash="98748" _msthash="9"> Summary</button>
+</div>
+
+<div id="panel-intro" class="panel active">
+  <div class="kant-quote"><font _mstmutation="1" _msttexthash="5590247" _msthash="10"> "The Enlightenment is the exit of man from the state of tutelage for which he himself is responsible"</font><br>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title" _msttexthash="670631" _msthash="11"> The map of the three questions</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;" _msttexthash="3655327" _msthash="12">Kant structures his entire philosophy around the following three questions:</p>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div onclick="switchTab(&#39;verite&#39;)" style="cursor:pointer;padding:1rem;border-radius:10px;border:1px solid rgba(74,144,217,0.4);background:rgba(74,144,217,0.08);transition:all 0.3s;">
+          <div style="color:#4a90d9;font-weight:600;font-size:0.9rem;" _msttexthash="218010" _msthash="13"> What can I know?</div>
+          <div style="color:var(--muted);font-size:0.8rem;margin-top:0.3rem;" _msttexthash="2715063" _msthash="14">The Issue of Truth: The Limits of Reason and the Need for Public Debate</div>
+        </div>
+        <div onclick="switchTab(&#39;morale&#39;)" style="cursor:pointer;padding:1rem;border-radius:10px;border:1px solid rgba(201,168,76,0.4);background:rgba(201,168,76,0.08);transition:all 0.3s;">
+          <div style="color:var(--gold);font-weight:600;font-size:0.9rem;" _msttexthash="7942584" _msthash="15">⚖️ What should I do?</div>
+          <div style="color:var(--muted);font-size:0.8rem;margin-top:0.3rem;" _msttexthash="2140138" _msthash="16">The Issue of Morality: Autonomy vs Heteronomy, <em _istranslated="1">Sapere aude!</em></div>
+        </div>
+        <div onclick="switchTab(&#39;progres&#39;)" style="cursor:pointer;padding:1rem;border-radius:10px;border:1px solid rgba(76,175,80,0.4);background:rgba(76,175,80,0.08);transition:all 0.3s;">
+          <div style="color:#4caf50;font-weight:600;font-size:0.9rem;" _msttexthash="301275" _msthash="17"> What can I hope for?</div>
+          <div style="color:var(--muted);font-size:0.8rem;margin-top:0.3rem;" _msttexthash="2380040" _msthash="18">The Issue of History: Gradual Progress vs. Violent Revolution</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" _msttexthash="866788" _msthash="19"> The central concept: Guardianship</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;" _msttexthash="5299281" _msthash="20">Kant identifies three forms of guardianship that prevent emancipation. Adjust their presence:</p>
+
+      <div class="slider-group">
+        <div class="slider-label"><span _msttexthash="1373892" _msthash="21"> Intellectual tutelage (dogmas, sacred books)</span><span id="v-intel" _msttexthash="14144" _msthash="22">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="sl-intel" oninput="updateIntro()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span _msttexthash="1366703" _msthash="23"> Moral guardianship (religious authorities)</span><span id="v-moral" _msttexthash="14144" _msthash="24">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="sl-moral" oninput="updateIntro()">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span _msttexthash="1581905" _msthash="25"> Political supervision (censorship, propaganda)</span><span id="v-polit" _msttexthash="14144" _msthash="26">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="sl-polit" oninput="updateIntro()">
+      </div>
+
+      <div style="margin-top:1rem;">
+        <div class="meter-label" _msttexthash="645879" _msthash="27">Society Enlightenment Level</div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="lumiere-fill" style="width: 58%; background: linear-gradient(90deg,var(--gold),#f0c040);" _msttexthash="112801" _msthash="28">Moderate</div>
+        </div>
+        <div class="meter-label" style="margin-top:0.8rem;" _msttexthash="706667" _msthash="29">Individual freedom of thought</div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="liberte-fill" style="width: 55%; background: linear-gradient(90deg, rgb(74, 144, 217), rgb(123, 184, 240));" _msttexthash="112801" _msthash="30">Moderate</div>
+        </div>
+      </div>
+      <div class="verdict" id="intro-verdict" _msttexthash="18342740" _msthash="31">🟠 Moderate supervision: some people think freely, but there are still many obstacles. Kant calls for more courage.</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-verite" class="panel" _mstvisible="0">
+  <div class="kant-quote" _msttexthash="5918614" _msthash="32" _mstvisible="1"> ==&gt; My reason can be wrong = that's why I really need to submit my ideas to the criticism of other citizens </div>
+
+  <div class="grid-2" _mstvisible="1">
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="806832" _msthash="33" _mstvisible="3"> Simulator of the limits of reason</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;" _msttexthash="5701488" _msthash="34" _mstvisible="3">Kant distinguishes between what reason <em _istranslated="1">can</em> know and what it cannot prove. Explore these boundaries:</p>
+
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="685087" _msthash="35" _mstvisible="5"> Available empirical evidence</span><span id="v-emp" _msttexthash="14235" _msthash="36" _mstvisible="5">60%</span></div>
+        <input type="range" min="0" max="100" value="60" id="sl-emp" oninput="updateVerite()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="787371" _msthash="37" _mstvisible="5"> Public debate and peer criticism</span><span id="v-debat" _msttexthash="14053" _msthash="38" _mstvisible="5">40%</span></div>
+        <input type="range" min="0" max="100" value="40" id="sl-debat" oninput="updateVerite()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="659503" _msthash="39" _mstvisible="5"> Political censorship (0 = free)</span><span id="v-cens" _msttexthash="13962" _msthash="40" _mstvisible="5">30%</span></div>
+        <input type="range" min="0" max="100" value="30" id="sl-cens" oninput="updateVerite()" _mstvisible="4">
+      </div>
+
+      <hr class="divider" _mstvisible="3">
+      <div class="meter-label" _msttexthash="995696" _msthash="41" _mstvisible="3">Reliability of individual knowledge</div>
+      <div class="meter-bar" _mstvisible="3"><div class="meter-fill" id="connaissance-fill" style="width: 35%; background: linear-gradient(90deg, rgb(74, 144, 217), rgb(123, 184, 240));" _msttexthash="76596" _msthash="42" _mstvisible="4">Medium</div></div>
+      <div class="meter-label" style="margin-top:0.8rem;" _msttexthash="996541" _msthash="43" _mstvisible="3">Reliability of collective knowledge</div>
+      <div class="meter-bar" _mstvisible="3"><div class="meter-fill" id="collective-fill" style="width: 32%; background: linear-gradient(90deg,var(--gold),#f0c040);" _msttexthash="76596" _msthash="44" _mstvisible="4">Medium</div></div>
+
+      <div class="verdict" id="verite-verdict" _msttexthash="13819715" _msthash="45" _mstvisible="3">🟠 Mixed situation. Kant = increase public debate; Reduce censorship</div>
+    </div>
+
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="706121" _msthash="46" _mstvisible="3"> What reason can and cannot know</div>
+      <div class="chart-wrap" style="min-height:280px;" _mstvisible="3">
+        <canvas id="chart-raison" _mstvisible="4" style="box-sizing: border-box; display: block; height: 380px; width: 472px;" width="472" height="380"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" _mstvisible="1">
+    <div class="card-title" _msttexthash="15902536" _msthash="47" _mstvisible="2">🔄 Simulation: The Censorship → Truth Channel</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;" _mstvisible="2">
+      <button class="scenario-btn" onclick="setScenario(&#39;libre&#39;, this)" _msttexthash="178763" _msthash="48" _mstvisible="3"> Free Society</button>
+      <button class="scenario-btn" onclick="setScenario(&#39;partiel&#39;, this)" _msttexthash="356135" _msthash="49" _mstvisible="3"> Partial censorship</button>
+      <button class="scenario-btn" onclick="setScenario(&#39;total&#39;, this)" _msttexthash="11262979" _msthash="50" _mstvisible="3">🔴 Total censorship</button>
+      <button class="scenario-btn" onclick="setScenario(&#39;kant&#39;, this)" _msttexthash="199927" _msthash="51" _mstvisible="3"> Kantian ideal</button>
+    </div>
+    <div class="chart-wrap" style="min-height:220px;" _mstvisible="2">
+      <canvas id="chart-censure" _mstvisible="3" style="box-sizing: border-box; display: block; height: 380px; width: 1018px;" width="1018" height="380"></canvas>
+    </div>
+    <div class="verdict" id="censure-verdict" _msttexthash="4029844" _msthash="52" _mstvisible="2">In a free society, the collective truth gradually converges through public debate</div>
+  </div>
+</div>
+
+<div id="panel-morale" class="panel" _mstvisible="0">
+  <div class="kant-quote" _mstvisible="1">
+    « <font _mstmutation="1" _msttexthash="17213391" _msthash="53" _mstvisible="2"><em _mstmutation="1" _istranslated="1">Sapere aude!</em> "Have the courage to use your own understanding! or again, "Act only according to the maxim by which you can will, at the same time, that it should become a universal law" (MM) </font></div>
+
+  <div class="grid-2" _mstvisible="1">
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="3934164" _msthash="54" _mstvisible="3"> The dichotomy Autonomy ↔ Heteronomy</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;" _msttexthash="1588002" _msthash="55" _mstvisible="3">Adjust the factors that influence your behavior:</p>
+
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="846157" _msthash="56" _mstvisible="5"> Fear of punishment (prison, hell...)</span><span id="v-peur" _msttexthash="14053" _msthash="57" _mstvisible="5">40%</span></div>
+        <input type="range" min="0" max="100" value="40" id="sl-peur" oninput="updateMorale()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="844935" _msthash="58" _mstvisible="5"> Desire for reward (heaven, glory...)</span><span id="v-recomp" _msttexthash="13962" _msthash="59" _mstvisible="5">30%</span></div>
+        <input type="range" min="0" max="100" value="30" id="sl-recomp" oninput="updateMorale()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="4097418" _msthash="60" _mstvisible="5"> Reason/Autonomy (Only act according to a maxim that you might want as universal law)</span><span id="v-raison" _msttexthash="14326" _msthash="61" _mstvisible="5">70%</span></div>
+        <input type="range" min="0" max="100" value="70" id="sl-raison" oninput="updateMorale()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="668070" _msthash="62" _mstvisible="5"> Social pressure (conformism)</span><span id="v-social" _msttexthash="14144" _msthash="63" _mstvisible="5">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="sl-social" oninput="updateMorale()" _mstvisible="4">
+      </div>
+
+      <hr class="divider" _mstvisible="3">
+      <div style="margin-bottom:0.5rem;font-size:0.8rem;color:var(--muted);" _msttexthash="743353" _msthash="64" _mstvisible="3">Position on the moral spectrum:</div>
+      <div class="spectrum-bar" _mstvisible="3">
+        <div class="spectrum-needle" id="moral-needle" style="left: 67%;" _mstvisible="4"></div>
+      </div>
+      <div class="spectrum-labels" _mstvisible="3">
+        <span _msttexthash="268515" _msthash="65" _mstvisible="4"> Pure heteronomy</span>
+        <span style="text-align:center;" _msttexthash="136903" _msthash="66" _mstvisible="4">Mixed zone</span>
+        <span style="text-align:right;" _msttexthash="214786" _msthash="67" _mstvisible="4"> Pure autonomy</span>
+      </div>
+      <div class="verdict" id="morale-verdict" _msttexthash="20577908" _msthash="68" _mstvisible="3">🟠 Mixed situation. Kant encourages you to strengthen your autonomous reason and reduce your dependence on external motivations.</div>
+    </div>
+
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="670488" _msthash="69" _mstvisible="3"> Analysis of moral motivation</div>
+      <div class="chart-wrap" style="min-height:280px;" _mstvisible="3">
+        <canvas id="chart-morale" _mstvisible="4" style="box-sizing: border-box; display: block; height: 380px; width: 472px;" width="472" height="380"></canvas>
+      </div>
+      <div class="tooltip-text" _msttexthash="3426449" _msthash="70" _mstvisible="3">For Kant, only action guided by reason (blue) constitutes true moral action.</div>
+    </div>
+  </div>
+
+  <div class="card" _mstvisible="1">
+    <div class="card-title" _msttexthash="1541553" _msthash="71" _mstvisible="2"> Scenarios: Are you autonomous or heteronomous?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem;" _mstvisible="2">
+      <button class="scenario-btn" onclick="setMoraleScenario(&#39;citoyen&#39;, this)" _msttexthash="336427" _msthash="72" _mstvisible="3"> Citoyen.ne Regular</button>
+      <button class="scenario-btn" onclick="setMoraleScenario(&#39;religieux&#39;, this)" _msttexthash="323323" _msthash="73" _mstvisible="3"> Obedient follower</button>
+      <button class="scenario-btn" onclick="setMoraleScenario(&#39;philosophe&#39;, this)" _msttexthash="389298" _msthash="74" _mstvisible="3"> Kantian philosopher</button>
+      <button class="scenario-btn" onclick="setMoraleScenario(&#39;conformiste&#39;, this)" _msttexthash="324649" _msthash="75" _mstvisible="3"> Social conformist</button>
+    </div>
+
+    <div class="grid-2" _mstvisible="2">
+      <div _mstvisible="3">
+        <div style="font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;" _msttexthash="374231" _msthash="76" _mstvisible="4">Motivation profile:</div>
+        <div class="meter-label" _msttexthash="324480" _msthash="77" _mstvisible="4">Fear of punishment</div>
+        <div class="meter-bar" _mstvisible="4"><div class="meter-fill" id="sc-peur" style="width:40%;background:linear-gradient(90deg,var(--accent),#f06080);" _mstvisible="5"></div></div>
+        <div class="meter-label" style="margin-top:0.5rem;" _msttexthash="290303" _msthash="78" _mstvisible="4">Desire for reward</div>
+        <div class="meter-bar" _mstvisible="4"><div class="meter-fill" id="sc-recomp" style="width: 35%; background: linear-gradient(90deg, rgb(255, 152, 0), rgb(255, 183, 77));" _mstvisible="5"></div></div>
+        <div class="meter-label" style="margin-top:0.5rem;" _msttexthash="328939" _msthash="79" _mstvisible="4">Autonomous reason</div>
+        <div class="meter-bar" _mstvisible="4"><div class="meter-fill" id="sc-raison" style="width: 55%; background: linear-gradient(90deg, rgb(74, 144, 217), rgb(123, 184, 240));" _mstvisible="5"></div></div>
+        <div class="meter-label" style="margin-top:0.5rem;" _msttexthash="265551" _msthash="80" _mstvisible="4">Social pressure</div>
+        <div class="meter-bar" _mstvisible="4"><div class="meter-fill" id="sc-social" style="width: 60%; background: linear-gradient(90deg, rgb(156, 39, 176), rgb(206, 147, 216));" _mstvisible="5"></div></div>
+      </div>
+      <div _mstvisible="3">
+        <div style="font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;" _msttexthash="306579" _msthash="81" _mstvisible="4">Kantian judgment:</div>
+        <div class="verdict" id="scenario-verdict" style="height:calc(100% - 2rem);" _msttexthash="22928308" _msthash="82" _mstvisible="4">🟠 Ordinary citizen: mixed motivations. Kant would say that he is halfway between tutelage and autonomy. He can progress with education and courage.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-progres" class="panel" _mstvisible="0">
+  <div class="kant-quote" _msttexthash="4029688" _msthash="83" _mstvisible="1"> "We do not live in an enlightened age, but in an age of the spread of the Enlightenment." </div>
+
+  <div class="grid-2" _mstvisible="1">
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="573287" _msthash="84" _mstvisible="3"> Social Progress Simulator</div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;" _msttexthash="2971124" _msthash="85" _mstvisible="3">Kant believes in slow and gradual progress. Configure the conditions:</p>
+
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="529906" _msthash="86" _mstvisible="5"> Level of public education</span><span id="v-educ" _msttexthash="14144" _msthash="87" _mstvisible="5">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="sl-educ" oninput="updateProgres()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="845572" _msthash="88" _mstvisible="5"> Freedom of expression guaranteed</span><span id="v-libex" _msttexthash="14235" _msthash="89" _mstvisible="5">60%</span></div>
+        <input type="range" min="0" max="100" value="60" id="sl-libex" oninput="updateProgres()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="1142843" _msthash="90" _mstvisible="5"> Culling speed (0=revolution, 100=gradual)</span><span id="v-vitesse" _msttexthash="14326" _msthash="91" _mstvisible="5">70%</span></div>
+        <input type="range" min="0" max="100" value="70" id="sl-vitesse" oninput="updateProgres()" _mstvisible="4">
+      </div>
+      <div class="slider-group" _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="1451229" _msthash="92" _mstvisible="5"> The Sovereign's Support for the Enlightenment</span><span id="v-souv" _msttexthash="14053" _msthash="93" _mstvisible="5">40%</span></div>
+        <input type="range" min="0" max="100" value="40" id="sl-souv" oninput="updateProgres()" _mstvisible="4">
+      </div>
+
+      <hr class="divider" _mstvisible="3">
+      <div style="display:flex;gap:1rem;text-align:center;" _mstvisible="3">
+        <div style="flex:1;" _mstvisible="4">
+          <div class="big-num" id="prog-annees" _msttexthash="16107" _msthash="94" _mstvisible="5">118</div>
+          <div style="font-size:0.75rem;color:var(--muted);" _msttexthash="419666" _msthash="95" _mstvisible="5">years for 50% awakening</div>
+        </div>
+        <div style="flex:1;" _mstvisible="4">
+          <div class="big-num" id="prog-stabilite" style="color:#4caf50;" _msttexthash="15080" _msthash="96" _mstvisible="5">59%</div>
+          <div style="font-size:0.75rem;color:var(--muted);" _msttexthash="431054" _msthash="97" _mstvisible="5">Stability of progress</div>
+        </div>
+      </div>
+      <div class="verdict" id="progres-verdict" _msttexthash="21287695" _msthash="98" _mstvisible="3">🟡 Moderate progress. Kant reminds us: "We do not live in an enlightened age, but in an age of the propagation of the Enlightenment." Patience!</div>
+    </div>
+
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="698399" _msthash="99" _mstvisible="3"> Enlightenment Progress Curve</div>
+      <div class="chart-wrap" style="min-height:300px;" _mstvisible="3">
+        <canvas id="chart-progres" _mstvisible="4" style="box-sizing: border-box; display: block; height: 300px; width: 472px;" width="472" height="300"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" _mstvisible="1">
+    <div class="card-title" _msttexthash="2090725" _msthash="100" _mstvisible="2"> Simulation of society: propagation of the Enlightenment</div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;" _mstvisible="2">
+      <button class="scenario-btn" onclick="runSociety(&#39;graduel&#39;, this)" _msttexthash="232570" _msthash="101" _mstvisible="3"> Gradual reform</button>
+      <button class="scenario-btn" onclick="runSociety(&#39;revolution&#39;, this)" _msttexthash="364130" _msthash="102" _mstvisible="3"> Violent revolution</button>
+      <button class="scenario-btn" onclick="runSociety(&#39;censure&#39;, this)" _msttexthash="294528" _msthash="103" _mstvisible="3"> Total censorship</button>
+      <button class="scenario-btn" onclick="runSociety(&#39;ideal&#39;, this)" _msttexthash="290095" _msthash="104" _mstvisible="3"> Ideal conditions</button>
+    </div>
+    <div class="society-grid" id="society-grid" _mstvisible="2"><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen enlightened"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div><div class="citizen dormant"></div></div>
+    <div style="margin-top:0.8rem;display:flex;gap:1rem;align-items:center;" _mstvisible="2">
+      <div style="flex:1;" _mstvisible="3">
+        <div class="meter-label" _msttexthash="841490" _msthash="105" _mstvisible="4">Progression of the Enlightenment</div>
+        <div class="meter-bar" _mstvisible="4"><div class="meter-fill" id="society-fill" style="width: 11%; background: linear-gradient(90deg,var(--gold),#f0c040);" _msttexthash="13884" _msthash="106" _mstvisible="5">11%</div></div>
+      </div>
+      <button onclick="stepSociety()" style="padding:0.5rem 1rem;border-radius:8px;background:var(--gold);color:var(--dark);border:none;cursor:pointer;font-weight:600;font-size:0.85rem;" _msttexthash="1131507" _msthash="107" _mstvisible="3">▶ Moving forward</button>
+      <button onclick="resetSociety()" style="padding:0.5rem 1rem;border-radius:8px;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.2);cursor:pointer;font-size:0.85rem;" _msttexthash="853528" _msthash="108" _mstvisible="3">↺ Reset</button>
+    </div>
+    <div class="verdict" id="society-verdict" _msttexthash="2391935" _msthash="109" _mstvisible="2">Incremental reform creates stable and sustainable progress.</div>
+  </div>
+</div>
+
+<div id="panel-synthese" class="panel" _mstvisible="0">
+  <div class="kant-quote" _msttexthash="9417499" _msthash="110" _mstvisible="1"> "Every man has absolute dignity — he must never be treated as a mere means, but always as an end in itself." </div>
+
+  <div class="card" _mstvisible="1">
+    <div class="card-title" _msttexthash="706017" _msthash="111" _mstvisible="2"> Building your Kantian society</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;" _mstvisible="2">
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="346944" _msthash="112" _mstvisible="5"> Freedom of research</span><span id="syn-v1" _msttexthash="14235" _msthash="113" _mstvisible="5">60%</span></div>
+        <input type="range" min="0" max="100" value="60" id="syn-sl1" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="240409" _msthash="114" _mstvisible="5"> Moral autonomy</span><span id="syn-v2" _msttexthash="14664" _msthash="115" _mstvisible="5">55%</span></div>
+        <input type="range" min="0" max="100" value="55" id="syn-sl2" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="282087" _msthash="116" _mstvisible="5"> Public Education</span><span id="syn-v3" _msttexthash="14144" _msthash="117" _mstvisible="5">50%</span></div>
+        <input type="range" min="0" max="100" value="50" id="syn-sl3" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="427518" _msthash="118" _mstvisible="5"> Freedom of expression</span><span id="syn-v4" _msttexthash="14755" _msthash="119" _mstvisible="5">65%</span></div>
+        <input type="range" min="0" max="100" value="65" id="syn-sl4" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="324870" _msthash="120" _mstvisible="5"> Censorship (0=free)</span><span id="syn-v5" _msttexthash="13871" _msthash="121" _mstvisible="5">20%</span></div>
+        <input type="range" min="0" max="100" value="20" id="syn-sl5" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+      <div _mstvisible="3">
+        <div class="slider-label" _mstvisible="4"><span _msttexthash="11247444" _msthash="122" _mstvisible="5">🌱 Gradual reform</span><span id="syn-v6" _msttexthash="14326" _msthash="123" _mstvisible="5">70%</span></div>
+        <input type="range" min="0" max="100" value="70" id="syn-sl6" oninput="updateSynthese()" _mstvisible="4">
+      </div>
+    </div>
+
+    <div class="chart-wrap" style="min-height:300px;" _mstvisible="2">
+      <canvas id="chart-synthese" _mstvisible="3" style="display: block; box-sizing: border-box; height: 380px; width: 1018px;" width="1018" height="380"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2" _mstvisible="1">
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="11381799" _msthash="124" _mstvisible="3">📋 Overall Kantian score</div>
+      <div style="text-align:center;padding:1rem 0;" _mstvisible="3">
+        <div class="big-num" id="kant-score" style="font-size:3.5rem;" _msttexthash="10218" _msthash="125" _mstvisible="4">63</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:0.3rem;" _msttexthash="1446458" _msthash="126" _mstvisible="4">/ 100 — Lights Score</div>
+      </div>
+      <div class="meter-bar" style="height:36px;" _mstvisible="3">
+        <div class="meter-fill" id="kant-score-fill" style="width: 63%; background: linear-gradient(90deg,var(--gold),#f0c040); font-size: 0.85rem;" _msttexthash="210860" _msthash="127" _mstvisible="4">Good progress</div>
+      </div>
+      <div class="verdict" id="synthese-verdict" style="margin-top:1rem;" _msttexthash="19663371" _msthash="128" _mstvisible="3">🟡 Society in transition. Kant would say: "We live in an age of propagation of the Enlightenment." Continue the gradual reforms!</div>
+    </div>
+
+    <div class="card" _mstvisible="2">
+      <div class="card-title" _msttexthash="19228482" _msthash="129" _mstvisible="3">🗺️ Progressive learning path</div>
+      <div id="learning-path" _mstvisible="3">
+        <div class="timeline-step" _mstvisible="4">
+          <div class="step-dot reached" _msttexthash="4459" _msthash="130" _mstvisible="5">1</div>
+          <div class="step-content" _mstvisible="5">
+            <div class="step-title" _msttexthash="902135" _msthash="131" _mstvisible="6">Understanding the limits of reason</div>
+            <div class="step-desc" _msttexthash="3507777" _msthash="132" _mstvisible="6">My reason is powerful but fallible. I can't prove everything scientifically.</div>
+          </div>
+        </div>
+        <div class="timeline-step" _mstvisible="4">
+          <div class="step-dot reached" _msttexthash="4550" _msthash="133" _mstvisible="5">2</div>
+          <div class="step-content" _mstvisible="5">
+            <div class="step-title" _msttexthash="1035983" _msthash="134" _mstvisible="6">Recognizing the need for public debate</div>
+            <div class="step-desc" _msttexthash="3636295" _msthash="135" _mstvisible="6">To correct my mistakes, I need my ideas to be subjected to collective criticism.</div>
+          </div>
+        </div>
+        <div class="timeline-step" _mstvisible="4">
+          <div class="step-dot reached" _msttexthash="4641" _msthash="136" _mstvisible="5">3</div>
+          <div class="step-content" _mstvisible="5">
+            <div class="step-title" _msttexthash="526422" _msthash="137" _mstvisible="6">Embracing Moral Autonomy</div>
+            <div class="step-desc" _msttexthash="5259176" _msthash="138" _mstvisible="6"><em _istranslated="1">Sapere aude!</em> — To act out of internal duty, not out of fear or external reward.</div>
+          </div>
+        </div>
+        <div class="timeline-step" _mstvisible="4">
+          <div class="step-dot reached" id="step4" _msttexthash="4732" _msthash="139" _mstvisible="5">4</div>
+          <div class="step-content" _mstvisible="5">
+            <div class="step-title" _msttexthash="623051" _msthash="140" _mstvisible="6">Hoping for gradual progress</div>
+            <div class="step-desc" _msttexthash="5332327" _msthash="141" _mstvisible="6"> Basic Equation: Humanity is moving slowly =&gt; Violent revolution fails; patient reform = success</div>
+          </div>
+        </div>
+        <div class="timeline-step" _mstvisible="4">
+          <div class="step-dot" id="step5" _msttexthash="4823" _msthash="142" _mstvisible="5">5</div>
+          <div class="step-content" _mstvisible="5">
+            <div class="step-title" _msttexthash="882531" _msthash="143" _mstvisible="6">Building an Enlightenment Society</div>
+            <div class="step-desc" _msttexthash="3460990" _msthash="144" _mstvisible="6">Freedom of expression + education + autonomy = conditions for progress (Kant)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// GLOBAL STATE
+// ============================================================
+let charts = {};
+let societyState = [];
+let societyMode = 'graduel';
+let societyStep = 0;
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(name) {
+  try {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('panel-' + name);
+    if (panel) panel.classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(name)) {
+        b.classList.add('active');
+      }
+    });
+    setTimeout(() => {
+      if (name === 'verite') initVeriteCharts();
+      if (name === 'morale') initMoraleCharts();
+      if (name === 'progres') { initProgresCharts(); initSociety(); }
+      if (name === 'synthese') initSyntheseCharts();
+    }, 100);
+  } catch(e) { console.error('switchTab error:', e); }
+}
+
+// ============================================================
+// UTILITY
+// ============================================================
+function safeGet(id) {
+  const el = document.getElementById(id);
+  return el ? parseInt(el.value) || 0 : 0;
+}
+function safeSet(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+function setMeter(id, pct, label) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.width = Math.max(5, pct) + '%';
+  if (label !== undefined) el.textContent = label;
+}
+function destroyChart(key) {
+  if (charts[key]) { try { charts[key].destroy(); } catch(e){} charts[key] = null; }
+}
+
+// ============================================================
+// PANEL: INTRO
+// ============================================================
+function updateIntro() {
+  try {
+    const intel = safeGet('sl-intel');
+    const moral = safeGet('sl-moral');
+    const polit = safeGet('sl-polit');
+    safeSet('v-intel', intel + '%');
+    safeSet('v-moral', moral + '%');
+    safeSet('v-polit', polit + '%');
+    const avgTutelle = (intel + moral + polit) / 3;
+    const lumiere = Math.max(5, Math.round(100 - avgTutelle * 0.85));
+    const liberte = Math.max(5, Math.round(100 - avgTutelle * 0.9));
+    setMeter('lumiere-fill', lumiere, lumiere < 30 ? 'Très faible' : lumiere < 50 ? 'Faible' : lumiere < 70 ? 'Modéré' : 'Élevé');
+    setMeter('liberte-fill', liberte, liberte < 30 ? 'Très faible' : liberte < 50 ? 'Faible' : liberte < 70 ? 'Modéré' : 'Élevé');
+    const verdicts = [
+      [80, "⚠️ Société sous tutelle totale : les individus ne pensent pas par eux-mêmes. Kant dirait qu'ils sont devenus du « bétail docile »."],
+      [60, "🟡 Tutelle forte : la liberté de pensée est sévèrement limitée. Le progrès des Lumières est bloqué."],
+      [40, "🟠 Tutelle modérée : certains pensent librement, mais les obstacles restent nombreux. Kant appelle à plus de courage."],
+      [20, "🟢 Faible tutelle : la société progresse vers les Lumières. Le débat public peut s'épanouir."],
+      [-1, "✨ Société quasi-libre : les conditions idéales pour que chacun use de sa propre raison sont réunies !"]
+    ];
+    const v = verdicts.find(([threshold]) => avgTutelle > threshold);
+    safeSet('intro-verdict', v ? v[1] : verdicts[verdicts.length-1][1]);
+  } catch(e) { console.error('updateIntro error:', e); }
+}
+
+// ============================================================
+// PANEL: VÉRITÉ
+// ============================================================
+function initVeriteCharts() {
+  try {
+    destroyChart('raison');
+    const ctx = document.getElementById('chart-raison');
+    if (!ctx) return;
+    charts['raison'] = new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Sciences naturelles', 'Mathématiques', 'Éthique pratique', 'Existence de Dieu', 'Immortalité de l\'âme', 'Liberté absolue'],
+        datasets: [
+          {
+            label: 'Connaissable par la raison',
+            data: [90, 95, 70, 5, 5, 10],
+            backgroundColor: 'rgba(74,144,217,0.2)',
+            borderColor: '#4a90d9',
+            borderWidth: 2,
+            pointBackgroundColor: '#4a90d9'
+          },
+          {
+            label: 'Amélioré par débat public',
+            data: [95, 95, 85, 10, 10, 20],
+            backgroundColor: 'rgba(201,168,76,0.15)',
+            borderColor: '#c9a84c',
+            borderWidth: 2,
+            borderDash: [5,5],
+            pointBackgroundColor: '#c9a84c'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#9090b0', font: { size: 11 } } } },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { color: '#9090b0', font: { size: 9 }, stepSize: 25 },
+            grid: { color: 'rgba(255,255,255,0.1)' },
+            pointLabels: { color: '#e8e8f0', font: { size: 10 } }
+          }
+        }
+      }
+    });
+    initCensureChart('libre');
+    updateVerite();
+  } catch(e) { console.error('initVeriteCharts error:', e); }
+}
+
+function initCensureChart(scenario) {
+  try {
+    destroyChart('censure');
+    const ctx = document.getElementById('chart-censure');
+    if (!ctx) return;
+    const labels = ['An 0','An 10','An 20','An 30','An 40','An 50'];
+    const datasets = {
+      libre: { data: [20, 38, 55, 68, 78, 85], color: '#4caf50', label: 'Société libre' },
+      partiel: { data: [20, 28, 35, 40, 44, 47], color: '#ff9800', label: 'Censure partielle' },
+      total: { data: [20, 18, 15, 12, 10, 8], color: '#e94560', label: 'Censure totale' },
+      kant: { data: [20, 42, 60, 74, 84, 92], color: '#c9a84c', label: 'Idéal kantien' }
+    };
+    const d = datasets[scenario] || datasets['libre'];
+    charts['censure'] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Niveau de vérité collective — ' + d.label,
+          data: d.data,
+          borderColor: d.color,
+          backgroundColor: d.color + '22',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: d.color,
+          pointRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#9090b0', font: { size: 11 } } } },
+        scales: {
+          x: { ticks: { color: '#9090b0' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: { min: 0, max: 100, ticks: { color: '#9090b0', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
+  } catch(e) { console.error('initCensureChart error:', e); }
+}
+
+function setScenario(name, btn) {
+  try {
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    initCensureChart(name);
+    const verdicts = {
+      libre: '🟢 Dans une société libre, la vérité collective converge progressivement grâce au débat public non censuré',
+      partiel: '🟡 La censure partielle = ralentissement des lumieres ==> Les erreurs des individus persistent plus longtemps que dans 1 societe libre',
+      total: '🔴 La censure totale fait régresser la connaissance collective. Les préjugés (Burke) s\'installent durablement',
+      kant: '✨ L\'idéal kantien : liberté d\'expression totale + éducation + débat public = progression vers la clarite'
+    };
+    safeSet('censure-verdict', verdicts[name] || '');
+  } catch(e) { console.error('setScenario error:', e); }
+}
+
+function updateVerite() {
+  try {
+    const emp = safeGet('sl-emp');
+    const debat = safeGet('sl-debat');
+    const cens = safeGet('sl-cens');
+    safeSet('v-emp', emp + '%');
+    safeSet('v-debat', debat + '%');
+    safeSet('v-cens', cens + '%');
+    const indiv = Math.max(5, Math.round(emp * 0.6 + debat * 0.2 - cens * 0.3));
+    const collec = Math.max(5, Math.round(emp * 0.4 + debat * 0.5 - cens * 0.4));
+    const clampedI = Math.min(95, indiv);
+    const clampedC = Math.min(95, collec);
+    setMeter('connaissance-fill', clampedI, clampedI < 30 ? 'Faible' : clampedI < 60 ? 'Moyenne' : 'Bonne');
+    setMeter('collective-fill', clampedC, clampedC < 30 ? 'Faible' : clampedC < 60 ? 'Moyenne' : 'Bonne');
+    
+    let verdict = '';
+    if (cens > 70) verdict = '🔴 La censure = destruction de l\'autonomie. Kant = Censure pol. = attaque contre la raison';
+    else if (debat > 70 && cens < 30) verdict = 'Waw Excellent ! Le débat public libre compense les limites de la raison individuelle. C\'est l\'idéal kantien.';
+    else if (emp > 70 && debat < 30) verdict = '🟡 Les données empiriques seules ne suffisent pas sans débat critique = les erreurs persistent';
+    else verdict = '🟠 Situation mixte. Kant = augmenter le débat public; réduire la censure';
+    safeSet('verite-verdict', verdict);
+  } catch(e) { console.error('updateVerite error:', e); }
+}
+
+// ============================================================
+// PANEL: MORALE
+// ============================================================
+function initMoraleCharts() {
+  try {
+    destroyChart('morale');
+    const ctx = document.getElementById('chart-morale');
+    if (!ctx) return;
+    charts['morale'] = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Peur de la punition', 'Désir de récompense', 'Raison autonome', 'Pression sociale'],
+        datasets: [{
+          data: [40, 30, 70, 50],
+          backgroundColor: ['rgba(233,69,96,0.7)', 'rgba(255,152,0,0.7)', 'rgba(74,144,217,0.7)', 'rgba(156,39,176,0.7)'],
+          borderColor: ['#e94560', '#ff9800', '#4a90d9', '#9c27b0'],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#9090b0', font: { size: 11 }, padding: 12 } }
+        }
+      }
+    });
+    updateMorale();
+  } catch(e) { console.error('initMoraleCharts error:', e); }
+}
+
+function updateMorale() {
+  try {
+    const peur = safeGet('sl-peur');
+    const recomp = safeGet('sl-recomp');
+    const raison = safeGet('sl-raison');
+    const social = safeGet('sl-social');
+    safeSet('v-peur', peur + '%');
+    safeSet('v-recomp', recomp + '%');
+    safeSet('v-raison', raison + '%');
+    safeSet('v-social', social + '%');
+
+    if (charts['morale'] && charts['morale'].data) {
+      charts['morale'].data.datasets[0].data = [peur, recomp, raison, social];
+      charts['morale'].update();
+    }
+
+    const hetero = (peur + recomp + social) / 3;
+    const autonomyScore = Math.max(0, Math.min(100, raison * 0.7 - hetero * 0.3 + 30));
+    const needlePos = Math.max(5, Math.min(95, autonomyScore));
+    const needle = document.getElementById('moral-needle');
+    if (needle) needle.style.left = needlePos + '%';
+
+    let verdict = '';
+    if (raison > 70 && peur < 30 && recomp < 30) {
+      verdict = '✨ Kant vous approuverait ! Vous agissez par devoir intérieur — c\'est la vraie autonomie morale. Vous êtes un être moral au sens plein.';
+    } else if (peur > 70 || recomp > 70) {
+      verdict = '🔴 Hétéronomie : vous obéissez à des forces extérieures. Pour Kant, vous n\'êtes pas encore un être moral — vous êtes comme un animal qui réagit à des stimuli.';
+    } else if (social > 70) {
+      verdict = '🟡 Conformisme social : vous suivez la foule. Kant dirait : « Sapere aude ! » — Ayez le courage de penser par vous-même, même contre la majorité.';
+    } else {
+      verdict = '🟠 Situation mixte. Kant vous encourage à renforcer votre raison autonome et à réduire votre dépendance aux motivations externes.';
+    }
+    safeSet('morale-verdict', verdict);
+  } catch(e) { console.error('updateMorale error:', e); }
+}
+
+function setMoraleScenario(name, btn) {
+  try {
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const scenarios = {
+      citoyen: { peur: 40, recomp: 35, raison: 55, social: 60, verdict: '🟠 Citoyen ordinaire : motivations mixtes. Kant dirait qu\'il est à mi-chemin entre la tutelle et l\'autonomie. Il peut progresser avec de l\'éducation et du courage.' },
+      religieux: { peur: 70, recomp: 75, raison: 30, social: 50, verdict: '🔴 Croyant obéissant : agit par peur de l\'enfer et espoir du paradis. Pour Kant, c\'est de l\'hétéronomie pure — même si les actes sont bons, ils ne sont pas moraux au sens kantien.' },
+      philosophe: { peur: 10, recomp: 15, raison: 90, social: 20, verdict: '✨ Philosophe kantien : agit par pur devoir rationnel. C\'est l\'idéal de l\'autonomie morale. Kant dirait : voilà un être véritablement libre et moral.' },
+      conformiste: { peur: 30, recomp: 40, raison: 25, social: 90, verdict: '🔴 Conformiste social : suit la foule sans réfléchir. Kant dirait = Si tout le monde saute d\'un pont, le suivrez-vous ? L\'autonomie = résister à la pression sociale' }
+    };
+    const s = scenarios[name];
+    if (!s) return;
+    setMeter('sc-peur', s.peur, '');
+    setMeter('sc-recomp', s.recomp, '');
+    setMeter('sc-raison', s.raison, '');
+    setMeter('sc-social', s.social, '');
+    safeSet('scenario-verdict', s.verdict);
+  } catch(e) { console.error('setMoraleScenario error:', e); }
+}
+
+// ============================================================
+// PANEL: PROGRÈS
+// ============================================================
+function initProgresCharts() {
+  try {
+    destroyChart('progres');
+    const ctx = document.getElementById('chart-progres');
+    if (!ctx) return;
+    const labels = Array.from({length: 11}, (_, i) => 'An ' + (i * 10));
+    charts['progres'] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Réforme graduelle (Kant)',
+            data: [10, 18, 28, 40, 52, 62, 70, 76, 81, 85, 88],
+            borderColor: '#c9a84c',
+            backgroundColor: 'rgba(201,168,76,0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#c9a84c',
+            pointRadius: 4
+          },
+          {
+            label: 'Révolution violente',
+            data: [10, 55, 40, 30, 35, 38, 40, 42, 44, 46, 48],
+            borderColor: '#e94560',
+            backgroundColor: 'rgba(233,69,96,0.05)',
+            fill: false,
+            tension: 0.3,
+            borderDash: [6, 3],
+            pointBackgroundColor: '#e94560',
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#9090b0', font: { size: 11 } } } },
+        scales: {
+          x: { ticks: { color: '#9090b0', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: {
+            min: 0, max: 100,
+            ticks: { color: '#9090b0', callback: v => v + '%' },
+            grid: { color: 'rgba(255,255,255,0.05)' },
+            title: { display: true, text: 'Niveau des Lumières', color: '#9090b0', font: { size: 10 } }
+          }
+        }
+      }
+    });
+    updateProgres();
+  } catch(e) { console.error('initProgresCharts error:', e); }
+}
+
+function updateProgres() {
+  try {
+    const educ = safeGet('sl-educ');
+    const libex = safeGet('sl-libex');
+    const vitesse = safeGet('sl-vitesse');
+    const souv = safeGet('sl-souv');
+    safeSet('v-educ', educ + '%');
+    safeSet('v-libex', libex + '%');
+    safeSet('v-vitesse', vitesse + '%');
+    safeSet('v-souv', souv + '%');
+
+    const progressScore = (educ * 0.3 + libex * 0.3 + vitesse * 0.2 + souv * 0.2);
+    const annees = Math.max(10, Math.round(200 - progressScore * 1.5));
+    const stabilite = Math.min(99, Math.round(vitesse * 0.4 + educ * 0.3 + libex * 0.2 + souv * 0.1));
+
+    safeSet('prog-annees', annees);
+    safeSet('prog-stabilite', stabilite + '%');
+
+    if (charts['progres'] && charts['progres'].data) {
+      const factor = progressScore / 100;
+      const graduel = [10, 10+8*factor, 10+18*factor, 10+30*factor, 10+42*factor, 10+52*factor, 10+60*factor, 10+66*factor, 10+71*factor, 10+75*factor, 10+78*factor].map(v => Math.min(98, Math.round(v)));
+      charts['progres'].data.datasets[0].data = graduel;
+      charts['progres'].update();
+    }
+
+    let verdict = '';
+    if (vitesse < 30) verdict = '⚡ Révolution rapide : Kant avertit que remplacer de vieux préjugés par de nouveaux ne constitue pas un vrai progrès. La violence détruit les acquis.';
+    else if (educ > 70 && libex > 70) verdict = '✨ Conditions idéales ! Éducation + liberté d\'expression = le moteur du progrès kantien. L\'humanité avance vers la paix perpétuelle.';
+    else if (souv < 20) verdict = '🔴 Sans soutien du souverain à la liberté d\'expression, le progrès est bloqué. Kant : le prince éclairé doit garantir la liberté de la plume.';
+    else verdict = '🟡 Progrès modéré. Kant nous rappelle : « Nous ne vivons pas dans une époque éclairée, mais dans une époque de propagation des Lumières. » Patience !';
+    safeSet('progres-verdict', verdict);
+  } catch(e) { console.error('updateProgres error:', e); }
+}
+
+// ============================================================
+// SOCIETY SIMULATION
+// ============================================================
+function initSociety() {
+  try {
+    societyState = [];
+    for (let i = 0; i < 100; i++) {
+      societyState.push(Math.random() < 0.1 ? 'enlightened' : 'dormant');
+    }
+    societyStep = 0;
+    renderSociety();
+  } catch(e) { console.error('initSociety error:', e); }
+}
+
+function renderSociety() {
+  try {
+    const grid = document.getElementById('society-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    let enlightened = 0;
+    societyState.forEach(state => {
+      const div = document.createElement('div');
+      div.className = 'citizen ' + state;
+      grid.appendChild(div);
+      if (state === 'enlightened') enlightened++;
+    });
+    const pct = Math.round(enlightened / societyState.length * 100);
+    setMeter('society-fill', pct, pct + '%');
+  } catch(e) { console.error('renderSociety error:', e); }
+}
+
+function stepSociety() {
+  try {
+    societyStep++;
+    const newState = [...societyState];
+    societyState.forEach((state, i) => {
+      if (state === 'enlightened') return;
+      if (state === 'censored') return;
+      const neighbors = [i-1, i+1, i-10, i+10].filter(n => n >= 0 && n < 100);
+      const enlightenedNeighbors = neighbors.filter(n => societyState[n] === 'enlightened').length;
+      if (societyMode === 'graduel') {
+        if (enlightenedNeighbors > 0 && Math.random() < 0.25) newState[i] = 'awakening';
+        if (state === 'awakening' && Math.random() < 0.4) newState[i] = 'enlightened';
+      } else if (societyMode === 'revolution') {
+        if (Math.random() < 0.6) newState[i] = 'awakening';
+        if (state === 'awakening') newState[i] = Math.random() < 0.3 ? 'enlightened' : 'dormant';
+      } else if (societyMode === 'censure') {
+        if (enlightenedNeighbors > 0 && Math.random() < 0.05) newState[i] = 'awakening';
+        if (state === 'awakening' && Math.random() < 0.7) newState[i] = 'censored';
+      } else if (societyMode === 'ideal') {
+        if (enlightenedNeighbors > 0 && Math.random() < 0.5) newState[i] = 'awakening';
+        if (state === 'awakening' && Math.random() < 0.6) newState[i] = 'enlightened';
+        if (state === 'dormant' && Math.random() < 0.05) newState[i] = 'awakening';
+      }
+    });
+    societyState = newState;
+    renderSociety();
+  } catch(e) { console.error('stepSociety error:', e); }
+}
+
+function resetSociety() {
+  try {
+    initSociety();
+  } catch(e) { console.error('resetSociety error:', e); }
+}
+
+function runSociety(mode, btn) {
+  try {
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    societyMode = mode;
+    initSociety();
+    const verdicts = {
+      graduel: '🌱 Réforme graduelle : les Lumières se propagent lentement de voisin en voisin. Stable et durable selon Kant.',
+      revolution: '⚡ Révolution violente : propagation rapide mais instable. Beaucoup retombent dans la torpeur — de nouveaux préjugés remplacent les anciens.',
+      censure: '🚫 Censure totale : les citoyens en éveil sont réprimés (rouge). La connaissance régresse. Kant : la censure détruit la raison collective.',
+      ideal: '✨ Conditions idéales : éducation + liberté + soutien du souverain = propagation optimale et stable des Lumières.'
+    };
+    safeSet('society-verdict', verdicts[mode] || '');
+  } catch(e) { console.error('runSociety error:', e); }
+}
+
+// ============================================================
+// PANEL: SYNTHÈSE
+// ============================================================
+function initSyntheseCharts() {
+  try {
+    destroyChart('synthese');
+    const ctx = document.getElementById('chart-synthese');
+    if (!ctx) return;
+    charts['synthese'] = new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Liberté de recherche', 'Autonomie morale', 'Éducation publique', 'Liberté d\'expression', 'Absence de censure', 'Réforme graduelle'],
+        datasets: [
+          {
+            label: 'Votre société',
+            data: [60, 55, 50, 65, 80, 70],
+            backgroundColor: 'rgba(201,168,76,0.2)',
+            borderColor: '#c9a84c',
+            borderWidth: 2,
+            pointBackgroundColor: '#c9a84c',
+            pointRadius: 5
+          },
+          {
+            label: 'Idéal kantien',
+            data: [90, 90, 85, 95, 95, 85],
+            backgroundColor: 'rgba(76,175,80,0.1)',
+            borderColor: '#4caf50',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointBackgroundColor: '#4caf50',
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#9090b0', font: { size: 11 } } } },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { color: '#9090b0', font: { size: 9 }, stepSize: 25 },
+            grid: { color: 'rgba(255,255,255,0.1)' },
+            pointLabels: { color: '#e8e8f0', font: { size: 10 } }
+          }
+        }
+      }
+    });
+    updateSynthese();
+  } catch(e) { console.error('initSyntheseCharts error:', e); }
+}
+
+function updateSynthese() {
+  try {
+    const v1 = safeGet('syn-sl1');
+    const v2 = safeGet('syn-sl2');
+    const v3 = safeGet('syn-sl3');
+    const v4 = safeGet('syn-sl4');
+    const v5 = safeGet('syn-sl5');
+    const v6 = safeGet('syn-sl6');
+    safeSet('syn-v1', v1 + '%');
+    safeSet('syn-v2', v2 + '%');
+    safeSet('syn-v3', v3 + '%');
+    safeSet('syn-v4', v4 + '%');
+    safeSet('syn-v5', v5 + '%');
+    safeSet('syn-v6', v6 + '%');
+
+    const absenceCensure = 100 - v5;
+    const score = Math.round((v1 + v2 + v3 + v4 + absenceCensure + v6) / 6);
+
+    if (charts['synthese'] && charts['synthese'].data) {
+      charts['synthese'].data.datasets[0].data = [v1, v2, v3, v4, absenceCensure, v6];
+      charts['synthese'].update();
+    }
+
+    safeSet('kant-score', score);
+    setMeter('kant-score-fill', score, score < 30 ? 'Société sous tutelle' : score < 50 ? 'Progrès limité' : score < 70 ? 'Bonne progression' : score < 85 ? 'Société éclairée' : 'Idéal kantien !');
+
+    let verdict = '';
+    if (score >= 85) verdict = '✨ Félicitations ! Votre société approche l\'idéal kantien. Les conditions sont réunies pour que chaque citoyen use de sa propre raison et que l\'humanité progresse vers la paix perpétuelle.';
+    else if (score >= 70) verdict = '🟢 Bonne société des Lumières ! Quelques ajustements — notamment réduire la censure et renforcer l\'éducation — permettraient d\'atteindre l\'idéal kantien.';
+    else if (score >= 50) verdict = '🟡 Société en transition. Kant dirait : « Nous vivons dans une époque de propagation des Lumières. » Continuez les réformes graduelles !';
+    else if (score >= 30) verdict = '🟠 Société encore sous tutelle. La liberté d\'expression et l\'autonomie morale sont insuffisantes. Le progrès est lent et fragile.';
+    else verdict = '🔴 Société sous tutelle totale. Kant : les citoyens sont traités comme du « bétail docile ». Sapere aude ! — Le courage de penser est urgent.';
+    safeSet('synthese-verdict', verdict);
+
+    const step4 = document.getElementById('step4');
+    const step5 = document.getElementById('step5');
+    if (step4) step4.classList.toggle('reached', score >= 50);
+    if (step5) step5.classList.toggle('reached', score >= 75);
+  } catch(e) { console.error('updateSynthese error:', e); }
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    updateIntro();
+    initSociety();
+    setMoraleScenario('citoyen', null);
+    console.log('Kant Lumières simulation initialized successfully.');
+  } catch(e) { console.error('DOMContentLoaded error:', e); }
+});
+</script> 
+
+</body></html>
